@@ -2,7 +2,7 @@ name: AutoEarn scan and publish
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '2-57/5 * * *'
 permissions:
   contents: read
   pages: write
@@ -35,17 +35,3 @@ jobs:
       - name: Publish site
         id: deployment
         uses: actions/deploy-pages@v4
-  notify:
-    if: github.event_name == 'schedule'
-    needs: deploy
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python scan.py --notify
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
