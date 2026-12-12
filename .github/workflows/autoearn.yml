@@ -1,8 +1,15 @@
 name: AutoEarn scan and publish
-on:
-  workflow_dispatch:
+'on':
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/autoearn.yml'
+      - 'scan.py'
+      - 'dashboard.html'
+      - 'tests/**'
   schedule:
-    - cron: '2-57/5 * * *'
+    - cron: '*/5 * * *'
 permissions:
   contents: read
   pages: write
